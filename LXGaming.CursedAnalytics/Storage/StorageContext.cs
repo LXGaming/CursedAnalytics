@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace LXGaming.CursedAnalytics.Storage;
 
-public class StorageContext(DbContextOptions options) : DbContext(options) {
+public class StorageContext(DbContextOptions<StorageContext> options) : DbContext(options) {
 
     private static readonly ValueConverter<DateTime, DateTime> DateTimeConverter = new(
         value => value.ToUniversalTime(),
@@ -23,9 +23,6 @@ public class StorageContext(DbContextOptions options) : DbContext(options) {
         modelBuilder.Entity<Project>().HasIndex(model => model.Slug).IsUnique();
         modelBuilder.Entity<ProjectDownload>().HasIndex(model => new { model.ProjectId, model.Timestamp }).IsUnique();
         modelBuilder.Entity<ProjectPopularity>().HasIndex(model => new { model.ProjectId, model.Timestamp }).IsUnique();
-        modelBuilder.Entity<ProjectDownload>().Property(model => model.Timestamp).HasColumnType("datetime");
-        modelBuilder.Entity<ProjectPopularity>().Property(model => model.Timestamp).HasColumnType("datetime");
-        modelBuilder.Entity<ProjectPopularity>().Property(model => model.Score).HasColumnType("decimal(26,16)");
     }
 
     public override int SaveChanges() {

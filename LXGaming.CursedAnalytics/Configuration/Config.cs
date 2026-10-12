@@ -7,7 +7,7 @@ public class Config {
 
     [JsonPropertyName("connectionStrings")]
     public Dictionary<string, string> ConnectionStrings { get; init; } = new() {
-        { "MySql", "server=127.0.0.1;port=3306;database=curse_analytics;userid=curse_analytics;password=password;pooling=true;maximumpoolsize=2;minimumpoolsize=1;" }
+        { "StorageContext", "Host=127.0.0.1;Port=5432;Database=curse_analytics;Username=curse_analytics;Password=password;Pooling=true;Minimum Pool Size=1;Maximum Pool Size=2;" }
     };
 
     [JsonPropertyName("services")]

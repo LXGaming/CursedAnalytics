@@ -43,10 +43,10 @@ try {
     builder.Services.AddConfiguration(configuration);
     builder.Services.AddSerilog();
 
-    builder.Services.AddDbContext<StorageContext>(optionsBuilder => {
-        var connectionString = configuration.Value!.ConnectionStrings["MySql"];
-        optionsBuilder.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString), contextOptionsBuilder => {
-            contextOptionsBuilder.EnableStringComparisonTranslations();
+    builder.Services.AddDbContextPool<StorageContext>(optionsBuilder => {
+        var connectionString = configuration.Value!.ConnectionStrings["StorageContext"];
+        optionsBuilder.UseNpgsql(connectionString, contextOptionsBuilder => {
+            contextOptionsBuilder.EnableRetryOnFailure();
         });
     });
     builder.Services.AddHostedService<StorageService>();

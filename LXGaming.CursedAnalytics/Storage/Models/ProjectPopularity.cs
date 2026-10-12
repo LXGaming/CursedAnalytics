@@ -1,10 +1,13 @@
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using Microsoft.EntityFrameworkCore;
 
 namespace LXGaming.CursedAnalytics.Storage.Models;
 
 public class ProjectPopularity {
 
     [Key]
+    [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
     public long Id { get; init; }
 
     [Required]
@@ -18,6 +21,7 @@ public class ProjectPopularity {
 
     [Obsolete]
     [Required]
+    [Precision(26, 16)]
     public decimal Score { get; init; }
 
     [Required]

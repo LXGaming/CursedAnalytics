@@ -6,7 +6,7 @@
 **Cursed Analytics** is a cursed way of obtaining project analytic data from [CurseForge](https://www.curseforge.com/).
 
 ## Prerequisites
-- [MariaDB](https://mariadb.org/) or [MySQL](https://www.mysql.com/)
+- [PostgreSQL](https://www.postgresql.org/)
 - [CurseForge API Key](https://console.curseforge.com/)
 
 ## Usage
