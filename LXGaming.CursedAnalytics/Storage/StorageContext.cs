@@ -7,8 +7,8 @@ namespace LXGaming.CursedAnalytics.Storage;
 public class StorageContext(DbContextOptions options) : DbContext(options) {
 
     private static readonly ValueConverter<DateTime, DateTime> DateTimeConverter = new(
-        value => value,
-        value => DateTime.SpecifyKind(value, DateTimeKind.Local));
+        value => value.ToUniversalTime(),
+        value => DateTime.SpecifyKind(value, DateTimeKind.Utc));
 
     public required DbSet<Project> Projects { get; init; }
     public required DbSet<ProjectDownload> ProjectDownloads { get; init; }
@@ -39,7 +39,7 @@ public class StorageContext(DbContextOptions options) : DbContext(options) {
     }
 
     private void UpdateTimestamps() {
-        var now = DateTime.Now;
+        var now = DateTime.UtcNow;
         var entities = ChangeTracker.Entries();
         foreach (var entity in entities) {
             var createdAt = entity.Properties.SingleOrDefault(property => property.Metadata.Name.Equals("CreatedAt"));
