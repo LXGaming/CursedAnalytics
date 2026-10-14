@@ -42,6 +42,7 @@ public class CurseForgeService(
             await scheduler.ScheduleJob(
                 JobBuilder.Create<CurseForgeJob>().WithIdentity(CurseForgeJob.JobKey).Build(),
                 TriggerBuilder.Create().WithCronSchedule(category.JobSchedule).Build(),
+                default,
                 cancellationToken);
         }
     }

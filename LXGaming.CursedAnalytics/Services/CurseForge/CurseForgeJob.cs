@@ -13,9 +13,9 @@ public class CurseForgeJob(
     ILogger<CurseForgeJob> logger,
     StorageContext storageContext) : IJob {
 
-    public static readonly JobKey JobKey = JobKey.Create(nameof(CurseForgeJob));
+    public static readonly JobKey JobKey = new(nameof(CurseForgeJob));
 
-    public async Task Execute(IJobExecutionContext context) {
+    public async ValueTask Execute(IJobExecutionContext context, CancellationToken cancellationToken = default) {
         if (curseForgeService.ApiClient == null) {
             logger.LogWarning("CurseForgeService is unavailable");
             return;
