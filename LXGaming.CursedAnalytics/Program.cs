@@ -1,4 +1,3 @@
-using System.IO.Compression;
 using System.Text.Json;
 using LXGaming.Common.Serilog;
 using LXGaming.Configuration.File.Json;
@@ -13,7 +12,6 @@ using Microsoft.Extensions.Hosting;
 using Quartz;
 using Serilog;
 using Serilog.Events;
-using Serilog.Sinks.File.Archive;
 
 Log.Logger = new LoggerConfiguration()
     .MinimumLevel.ControlledBy(new EnvironmentLoggingLevelSwitch(LogEventLevel.Verbose, LogEventLevel.Debug))
@@ -24,10 +22,13 @@ Log.Logger = new LoggerConfiguration()
     .WriteTo.Console()
     .WriteTo.File(
         Path.Combine("logs", "app-.log"),
+        fileSizeLimitBytes: 20 * 1024 * 1024, // 20 MB
         buffered: true,
+        flushToDiskInterval: TimeSpan.FromSeconds(1),
         rollingInterval: RollingInterval.Day,
-        retainedFileCountLimit: 1,
-        hooks: new ArchiveHooks(CompressionLevel.Optimal))
+        rollOnFileSizeLimit: true,
+        retainedFileCountLimit: 28,
+        retainedFileTimeLimit: TimeSpan.FromDays(14))
     .CreateBootstrapLogger();
 
 Log.Information("Initialising...");
